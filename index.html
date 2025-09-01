@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Registro de Visitantes</title>
+    <!-- Firebase CDN Scripts (sin módulos) -->
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+
+    <!-- Enlace al archivo de estilos -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="form-container">
+        <!-- Mensaje de bienvenida -->
+        <h1><strong>Bienvenido al Registro de Visitantes de Zendy Seguridad Privada</strong></h1>
+    
+        <!-- Pantalla Inicial -->
+        <div id="inicio">
+            <h2><strong>¿Quién eres?</strong></h2>
+            <p><strong>Selecciona tu rol para continuar:</strong></p>
+            <button id="recepcionistaBtn"><strong>Entrar como Recepcionista</strong></button>
+            <button id="adminBtn"><strong>Entrar como Administrador</strong></button>
+        </div>
+
+        <!-- Pantalla de Recepcionista -->
+        <div id="recepcionista" style="display:none;">
+            <h2><strong>Formulario de Registro</strong></h2>
+            <form id="registroForm">
+                <label for="nombre"><strong>Nombre:</strong></label>
+                <input type="text" id="nombre" required><br><br>
+
+                <label for="nacionalidad"><strong>Nacionalidad:</strong></label>
+                <input type="text" id="nacionalidad" required><br><br>
+
+                <label for="habitacion"><strong>Habitación:</strong></label>
+                <input type="text" id="habitacion" required><br><br>
+
+                <label for="detalle"><strong>Detalle:</strong></label>
+                <input type="text" id="detalle" required><br><br>
+
+                <label for="cedula"><strong>Cédula de Identidad:</strong></label>
+                <input type="text" id="cedula" required><br><br>
+
+                <button type="submit"><strong>Registrar Entrada</strong></button>
+                <button type="button" id="marcarSalidaBtn"><strong>Marcar Salida</strong></button>
+            </form>
+
+            <h3><strong>Visitantes dentro:</strong></h3>
+            <table id="visitantesDentro">
+                <thead>
+                    <tr>
+                        <th><strong>Nombre</strong></th>
+                        <th><strong>Habitación</strong></th>
+                        <th><strong>Entrada</strong></th>
+                        <th><strong>Acción</strong></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Aquí se llenarán los visitantes dentro -->
+                </tbody>
+            </table>
+
+            <h3><strong>Visitantes fuera:</strong></h3>
+            <table id="visitantesFuera">
+                <thead>
+                    <tr>
+                        <th><strong>Nombre</strong></th>
+                        <th><strong>Habitación</strong></th>
+                        <th><strong>Entrada</strong></th>
+                        <th><strong>Salida</strong></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Aquí se llenarán los visitantes fuera -->
+                </tbody>
+            </table>
+
+            <!-- Botón para salir -->
+            <button id="salirRecepcionistaBtn"><strong>Salir</strong></button>
+        </div>
+
+        <!-- Pantalla de Administrador -->
+        <div id="administrador" style="display:none;">
+            <h2><strong>Administrador</strong></h2>
+            <button id="descargarRegistrosBtn"><strong>Descargar Registros</strong></button>
+            <!-- Botón para limpiar base de datos -->
+            <button id="limpiarBaseDatosBtn" style="display:none;"><strong>Limpiar Base de Datos</strong></button>
+            <!-- Botón para salir -->
+            <button id="salirAdministradorBtn"><strong>Salir</strong></button>
+        </div>
+    </div>
+
+    <!-- Cargar el archivo JavaScript sin 'type="module"' -->
+    <script src="app.js"></script>
+</body>
+</html>

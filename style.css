@@ -1,0 +1,179 @@
+/* Reset básico */
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif; /* Cambié la tipografía */
+    background-color: #f4f4f9; /* Color suave de fondo */
+    color: #333;
+}
+
+/* Contenedor principal */
+.form-container {
+    max-width: 900px;
+    margin: 30px auto;
+    background-color: #fff; /* Blanco limpio */
+    padding: 30px 40px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
+    border: 1px solid #ddd; /* Borde suave */
+    background-color: #fdf7e6; /* Fondo con un tono suave de amarillo */
+}
+
+/* Títulos */
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #6d4c41; /* Color madera para títulos */
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+h2, h3 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #6d4c41; /* Título de color madera */
+    font-size: 1.5rem;
+    font-weight: 700;
+}
+
+/* Botones */
+button {
+    background-color: #f9a825; /* Amarillo dorado */
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin-top: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+button:hover {
+    background-color: #c17900; /* Amarillo oscuro para hover */
+    transform: scale(1.05); /* Efecto de expansión al pasar el mouse */
+}
+
+/* Campos de formulario */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 8px;
+    margin-bottom: 18px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    font-size: 16px;
+    background-color: #f1f1f1; /* Fondo gris suave para los inputs */
+}
+
+input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="date"]:focus {
+    border-color: #f9a825; /* Borde amarillo cuando se selecciona */
+    outline: none;
+}
+
+/* Tablas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    background-color: #fff; /* Fondo blanco para las tablas */
+}
+
+thead {
+    background-color: #f9a825; /* Amarillo para los encabezados */
+    color: white;
+}
+
+th, td {
+    padding: 15px;
+    border: 1px solid #ddd;
+    text-align: center;
+    font-size: 14px;
+    color: #555;
+}
+
+tr:nth-child(even) {
+    background-color: #f7f7f7; /* Color más claro para las filas pares */
+}
+
+tr:hover {
+    background-color: #f1f1f1; /* Efecto hover en las filas */
+}
+
+/* Contenedor de tabla responsiva */
+@media (max-width: 768px) {
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    button {
+        width: 100%;
+        font-size: 18px;
+        padding: 12px;
+    }
+
+    .form-container {
+        padding: 20px;
+        margin: 15px;
+    }
+}
+
+/* Estilos para la pantalla de inicio */
+#inicio {
+    text-align: center;
+    margin-top: 50px;
+}
+
+/* Botón de limpiar base de datos */
+#limpiarBaseDatosBtn {
+    background-color: #d32f2f;
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    margin-top: 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+#limpiarBaseDatosBtn:hover {
+    background-color: #c62828; /* Rojo para el hover */
+    transform: scale(1.05);
+}
+
+/* Mensajes de alerta */
+#mensaje-ok {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: none;
+}
+
+#mensaje-error,
+#error-message {
+    background-color: #f8d7da;
+    color: #721c24;
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+    display: none;
+}
