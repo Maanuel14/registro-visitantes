@@ -17,6 +17,7 @@ body, html {
 
 /* Contenedor principal */
 .form-container {
+    width: calc(100% - 40px);
     max-width: 980px;
     margin: 30px auto;
     padding: 32px 38px;
@@ -48,6 +49,7 @@ h1 {
     font-size: 2.6rem;
     font-weight: 700;
     letter-spacing: 0.5px;
+    word-break: break-word;
 }
 
 h2, h3 {
@@ -57,6 +59,7 @@ h2, h3 {
     font-size: 1.45rem;
     font-weight: 700;
     letter-spacing: 0.3px;
+    word-break: break-word;
 }
 
 p {
@@ -103,7 +106,7 @@ button:active {
     transform: translateY(0);
 }
 
-/* Estilo más agradable para los bloques */
+/* Bloques */
 #inicio,
 #recepcionista,
 #administrador,
@@ -136,7 +139,7 @@ form {
     box-shadow: 0 6px 16px rgba(0,0,0,0.05);
 }
 
-/* Campos de formulario */
+/* Inputs */
 input[type="text"],
 input[type="email"],
 input[type="password"],
@@ -144,36 +147,22 @@ input[type="date"],
 select,
 textarea {
     width: 100%;
+    max-width: 100%;
     padding: 13px 14px;
     margin-top: 4px;
     margin-bottom: 16px;
     border: 1px solid #d8cdb9;
     border-radius: 10px;
-    box-sizing: border-box;
-    font-size: 15px;
+    font-size: 16px;
     background: linear-gradient(180deg, #fafafa 0%, #f1f1f1 100%);
     font-family: 'Roboto', sans-serif;
     color: #333;
     transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-input::placeholder,
-textarea::placeholder {
-    color: #9b9b9b;
-}
-
 textarea {
     resize: vertical;
     min-height: 120px;
-    line-height: 1.6;
-}
-
-input:focus,
-textarea:focus {
-    border-color: #f9a825;
-    outline: none;
-    background: #fffdf8;
-    box-shadow: 0 0 0 4px rgba(249, 168, 37, 0.13);
 }
 
 /* Tablas */
@@ -187,7 +176,6 @@ table {
     border-radius: 14px;
     overflow: hidden;
     box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
-    border: 1px solid #eee2c5;
 }
 
 thead {
@@ -202,23 +190,7 @@ th, td {
     font-size: 14px;
 }
 
-tbody tr:hover {
-    background-color: #fff6df;
-}
-
-/* Botón limpiar */
-#limpiarBaseDatosBtn {
-    background: linear-gradient(180deg, #df4b4b 0%, #c62828 100%);
-}
-
-/* Responsive */
-@media (max-width: 768px) {
-    .form-container {
-        padding: 20px;
-    }
-}
-
-/* 🔽 BOTÓN FLECHA PARA BAJAR */
+/* Botón flecha */
 #scrollBottomBtn {
     position: fixed;
     bottom: 20px;
@@ -231,16 +203,67 @@ tbody tr:hover {
     height: 55px;
     font-size: 22px;
     cursor: pointer;
-    box-shadow: 0 6px 14px rgba(249, 168, 37, 0.3);
-    z-index: 999;
-    transition: all 0.25s ease;
 }
 
-#scrollBottomBtn:hover {
-    background: linear-gradient(180deg, #e29a12 0%, #c17900 100%);
-    transform: translateY(-3px);
+/* ===================== */
+/* 📱 RESPONSIVE REAL */
+/* ===================== */
+
+@media (max-width: 768px) {
+
+    body, html {
+        overflow-x: hidden;
+    }
+
+    .form-container {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+        padding: 18px 14px;
+    }
+
+    h1 {
+        font-size: 1.7rem;
+    }
+
+    h2, h3 {
+        font-size: 1.15rem;
+    }
+
+    button {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    th, td {
+        font-size: 12px;
+        min-width: 90px;
+    }
+
+    #scrollBottomBtn {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
 }
 
-#scrollBottomBtn:active {
-    transform: translateY(0);
+@media (max-width: 480px) {
+    .form-container {
+        width: calc(100% - 12px);
+        padding: 14px 10px;
+    }
+
+    h1 {
+        font-size: 1.4rem;
+    }
+
+    th, td {
+        font-size: 11px;
+        min-width: 80px;
+    }
 }
