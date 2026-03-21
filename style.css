@@ -13,11 +13,11 @@ body, html {
         #f4f4f9;
     color: #333;
     min-height: 100%;
-    overflow-x: hidden;
 }
 
 /* Contenedor principal */
 .form-container {
+    width: calc(100% - 40px);
     max-width: 980px;
     margin: 30px auto;
     padding: 32px 38px;
@@ -49,6 +49,7 @@ h1 {
     font-size: 2.6rem;
     font-weight: 700;
     letter-spacing: 0.5px;
+    word-break: break-word;
 }
 
 h2, h3 {
@@ -58,6 +59,7 @@ h2, h3 {
     font-size: 1.45rem;
     font-weight: 700;
     letter-spacing: 0.3px;
+    word-break: break-word;
 }
 
 p {
@@ -104,7 +106,7 @@ button:active {
     transform: translateY(0);
 }
 
-/* Estilo de bloques */
+/* Bloques */
 #inicio,
 #recepcionista,
 #administrador,
@@ -145,6 +147,7 @@ input[type="date"],
 select,
 textarea {
     width: 100%;
+    max-width: 100%;
     padding: 13px 14px;
     margin-top: 4px;
     margin-bottom: 16px;
@@ -157,36 +160,22 @@ textarea {
     transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-input::placeholder,
-textarea::placeholder {
-    color: #9b9b9b;
-}
-
 textarea {
     resize: vertical;
     min-height: 120px;
-    line-height: 1.6;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-    border-color: #f9a825;
-    outline: none;
-    background: #fffdf8;
-    box-shadow: 0 0 0 4px rgba(249, 168, 37, 0.13);
 }
 
 /* Tablas */
 table {
     width: 100%;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
     margin-top: 22px;
     margin-bottom: 10px;
     background-color: #fff;
     border-radius: 14px;
     overflow: hidden;
-    table-layout: fixed;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
 }
 
 thead {
@@ -196,37 +185,12 @@ thead {
 
 th, td {
     padding: 14px 12px;
-    border: 1px solid #eee6d8;
+    border-bottom: 1px solid #eee6d8;
     text-align: center;
     font-size: 14px;
-    color: #555;
-    vertical-align: middle;
-    word-wrap: break-word;
-    overflow-wrap: break-word;
 }
 
-tbody tr:nth-child(even) {
-    background-color: #fcfbf7;
-}
-
-tbody tr:nth-child(odd) {
-    background-color: #fff;
-}
-
-tbody tr:hover {
-    background-color: #fff6df;
-}
-
-/* Botón limpiar */
-#limpiarBaseDatosBtn {
-    background: linear-gradient(180deg, #df4b4b 0%, #c62828 100%);
-}
-
-#limpiarBaseDatosBtn:hover {
-    background: linear-gradient(180deg, #c93b3b 0%, #a81d1d 100%);
-}
-
-/* Flecha */
+/* Botón flecha */
 #scrollBottomBtn {
     position: fixed;
     bottom: 20px;
@@ -239,124 +203,67 @@ tbody tr:hover {
     height: 55px;
     font-size: 22px;
     cursor: pointer;
-    z-index: 999;
-    box-shadow: 0 6px 14px rgba(249, 168, 37, 0.3);
-    transition: all 0.25s ease;
-    padding: 0;
-    margin: 0;
 }
 
-#scrollBottomBtn:hover {
-    background: linear-gradient(180deg, #e29a12 0%, #c17900 100%);
-    transform: translateY(-3px);
-}
+/* ===================== */
+/* 📱 RESPONSIVE REAL */
+/* ===================== */
 
-#scrollBottomBtn:active {
-    transform: translateY(0);
-}
-
-/* Responsive real para móvil */
 @media (max-width: 768px) {
+
+    body, html {
+        overflow-x: hidden;
+    }
+
     .form-container {
         width: calc(100% - 20px);
-        max-width: 100%;
         margin: 10px auto;
-        padding: 18px 12px;
-        border-radius: 14px;
-    }
-
-    #inicio,
-    #recepcionista,
-    #administrador,
-    #novedades {
-        padding: 16px 12px;
-    }
-
-    form {
-        padding: 16px 12px;
+        padding: 18px 14px;
     }
 
     h1 {
-        font-size: 1.9rem;
-        line-height: 1.2;
+        font-size: 1.7rem;
     }
 
     h2, h3 {
-        font-size: 1.2rem;
-        line-height: 1.2;
-    }
-
-    label {
-        font-size: 14px;
+        font-size: 1.15rem;
     }
 
     button {
         width: 100%;
         margin-right: 0;
-        font-size: 15px;
-        padding: 12px;
-        white-space: normal;
     }
 
-    /* Tablas: mostrar completas */
     table {
-        table-layout: fixed;
-        width: 100%;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
     }
 
     th, td {
-        font-size: 11px;
-        padding: 8px 4px;
-    }
-
-    /* Ajustes por tabla */
-    #visitantesDentro th,
-    #visitantesDentro td {
-        width: 20%;
-    }
-
-    #visitantesFuera th,
-    #visitantesFuera td {
-        width: 20%;
-    }
-
-    #tablaNovedades th,
-    #tablaNovedades td {
-        width: 20%;
+        font-size: 12px;
+        min-width: 90px;
     }
 
     #scrollBottomBtn {
         width: 48px;
         height: 48px;
         font-size: 20px;
-        right: 14px;
-        bottom: 14px;
     }
 }
 
 @media (max-width: 480px) {
     .form-container {
         width: calc(100% - 12px);
-        margin: 6px auto;
-        padding: 14px 8px;
+        padding: 14px 10px;
     }
 
     h1 {
-        font-size: 1.55rem;
-    }
-
-    h2, h3 {
-        font-size: 1.05rem;
+        font-size: 1.4rem;
     }
 
     th, td {
-        font-size: 10px;
-        padding: 7px 3px;
-    }
-
-    #scrollBottomBtn {
-        width: 44px;
-        height: 44px;
-        font-size: 18px;
+        font-size: 11px;
+        min-width: 80px;
     }
 }
