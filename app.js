@@ -9,227 +9,550 @@ const firebaseConfig = {
     appId: "1:208847678138:web:a190999269ce601cbab083"
 };
 
-// Inicializar Firebase (sin módulos)
-const app = firebase.initializeApp(firebaseConfig);
-const database = firebase.database(app);
+// Inicializar Firebase
+firebase.initializeApp(firebaseConfig);
+const database = firebase.database();
 
-// Funciones de interfaz
-document.getElementById('recepcionistaBtn').addEventListener('click', () => {
-    document.getElementById('inicio').style.display = 'none';
-    document.getElementById('recepcionista').style.display = 'block';
-    mostrarVisitantesDentro();
+// Límites visuales en tablas
+const LIMITE_VISITANTES_FUERA = 20;
+const LIMITE_NOVEDADES = 20;
+
+// Pantallas
+const inicio = document.getElementById('inicio');
+const recepcionista = document.getElementById('recepcionista');
+const administrador = document.getElementById('administrador');
+const novedades = document.getElementById('novedades');
+
+// Botones
+const recepcionistaBtn = document.getElementById('recepcionistaBtn');
+const adminBtn = document.getElementById('adminBtn');
+const novedadesBtn = document.getElementById('novedadesBtn');
+
+const salirRecepcionistaBtn = document.getElementById('salirRecepcionistaBtn');
+const salirAdministradorBtn = document.getElementById('salirAdministradorBtn');
+const salirNovedadesBtn = document.getElementById('salirNovedadesBtn');
+
+const limpiarBaseDatosBtn = document.getElementById('limpiarBaseDatosBtn');
+const descargarRegistrosBtn = document.getElementById('descargarRegistrosBtn');
+const descargarNovedadesBtn = document.getElementById('descargarNovedadesBtn');
+
+// Formularios
+const registroForm = document.getElementById('registroForm');
+const novedadForm = document.getElementById('novedadForm');
+
+// Tablas visitantes
+const visitantesDentroBody = document.querySelector('#visitantesDentro tbody');
+const visitantesFueraBody = document.querySelector('#visitantesFuera tbody');
+
+// Tabla novedades
+const tablaNovedadesBody = document.querySelector('#tablaNovedades tbody');
+
+// Navegación
+recepcionistaBtn.addEventListener('click', () => {
+    mostrarPantalla('recepcionista');
 });
 
-document.getElementById('adminBtn').addEventListener('click', () => {
-    document.getElementById('inicio').style.display = 'none';
-    document.getElementById('administrador').style.display = 'block';
+adminBtn.addEventListener('click', () => {
+    mostrarPantalla('administrador');
 });
 
-// Funcionalidad para el botón "Salir" de Recepcionista
-document.getElementById('salirRecepcionistaBtn').addEventListener('click', () => {
-    document.getElementById('recepcionista').style.display = 'none';
-    document.getElementById('inicio').style.display = 'block';
+novedadesBtn.addEventListener('click', () => {
+    mostrarPantalla('novedades');
 });
 
-// Funcionalidad para el botón "Salir" de Administrador
-document.getElementById('salirAdministradorBtn').addEventListener('click', () => {
-    document.getElementById('administrador').style.display = 'none';
-    document.getElementById('inicio').style.display = 'block';
+salirRecepcionistaBtn.addEventListener('click', () => {
+    mostrarPantalla('inicio');
 });
 
-// Funcionalidad para el botón "Limpiar Base de Datos"
-document.getElementById('limpiarBaseDatosBtn').addEventListener('click', () => {
-    if (confirm('¿Estás seguro de que quieres borrar todos los registros de la base de datos?')) {
-        limpiarBaseDeDatos();
-    }
+salirAdministradorBtn.addEventListener('click', () => {
+    mostrarPantalla('inicio');
 });
 
-// Función para limpiar la base de datos
-function limpiarBaseDeDatos() {
-    const visitantesRef = firebase.database().ref('visitantes');
-    
-    // Limpiar todos los registros de la base de datos
-    visitantesRef.remove().then(() => {
-        alert('Base de datos limpiada correctamente.');
-        mostrarVisitantesDentro();  // Actualizar la vista de la base de datos
-    }).catch(error => {
-        alert('Hubo un error al limpiar la base de datos: ' + error.message);
-    });
-}
+salirNovedadesBtn.addEventListener('click', () => {
+    mostrarPantalla('inicio');
+});
 
-document.getElementById('registroForm').addEventListener('submit', function(e) {
+// Formularios
+registroForm.addEventListener('submit', (e) => {
     e.preventDefault();
     registrarEntrada();
 });
 
-document.getElementById('marcarSalidaBtn').addEventListener('click', () => {
-    marcarSalida();
+novedadForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    registrarNovedad();
 });
 
-document.getElementById('descargarRegistrosBtn').addEventListener('click', () => {
+// Descargar registros
+descargarRegistrosBtn.addEventListener('click', () => {
     descargarRegistros();
-    // Hacer visible el botón de limpiar solo después de descargar
-    document.getElementById('limpiarBaseDatosBtn').style.display = 'inline-block';
 });
 
-// Función de Registro de Entrada
-function registrarEntrada() {
-    const nombre = document.getElementById('nombre').value;
-    const nacionalidad = document.getElementById('nacionalidad').value;
-    const habitacion = document.getElementById('habitacion').value;
-    const detalle = document.getElementById('detalle').value;
-    const cedula = document.getElementById('cedula').value; // Nuevo campo Cédula
+descargarNovedadesBtn.addEventListener('click', () => {
+    descargarTodasLasNovedades();
+});
 
-    const nuevoVisitanteRef = firebase.database().ref('visitantes/' + Date.now());
+// Limpiar base
+limpiarBaseDatosBtn.addEventListener('click', () => {
+    const confirmar = confirm('Esto eliminará visitantes y novedades. ¿Deseas continuar?');
+    if (confirmar) {
+        limpiarBaseDeDatos();
+    }
+});
+
+// Mostrar pantalla
+function mostrarPantalla(nombrePantalla) {
+    inicio.style.display = 'none';
+    recepcionista.style.display = 'none';
+    administrador.style.display = 'none';
+    novedades.style.display = 'none';
+
+    if (nombrePantalla === 'inicio') inicio.style.display = 'block';
+    if (nombrePantalla === 'recepcionista') recepcionista.style.display = 'block';
+    if (nombrePantalla === 'administrador') administrador.style.display = 'block';
+    if (nombrePantalla === 'novedades') novedades.style.display = 'block';
+}
+
+// Registrar entrada
+function registrarEntrada() {
+    const nombre = document.getElementById('nombre').value.trim();
+    const cedula = document.getElementById('cedula').value.trim();
+    const nacionalidad = document.getElementById('nacionalidad').value.trim();
+    const habitacion = document.getElementById('habitacion').value.trim();
+    const placa = document.getElementById('placa').value.trim();
+    const detalle = document.getElementById('detalle').value.trim();
+
+    if (!nombre || !cedula || !nacionalidad || !habitacion || !placa || !detalle) {
+        alert('Por favor completa todos los campos.');
+        return;
+    }
+
+    const id = Date.now().toString();
+    const visitanteRef = database.ref('visitantes/' + id);
+
     const visitanteData = {
         nombre,
+        cedula,
         nacionalidad,
         habitacion,
+        placa,
         detalle,
-        cedula, // Incluir la cédula en los datos
         entrada: new Date().toISOString(),
         salida: null,
-        estado: "Dentro"
+        estado: 'Dentro'
     };
 
-    nuevoVisitanteRef.set(visitanteData).then(() => {
-        alert('Entrada registrada');
-        mostrarVisitantesDentro();
+    visitanteRef.set(visitanteData)
+        .then(() => {
+            alert('Entrada registrada correctamente.');
+            registroForm.reset();
+        })
+        .catch((error) => {
+            alert('Error al registrar entrada: ' + error.message);
+        });
+}
+
+// Registrar salida
+function registrarSalida(idVisitante) {
+    const visitanteRef = database.ref('visitantes/' + idVisitante);
+
+    visitanteRef.once('value')
+        .then((snapshot) => {
+            if (!snapshot.exists()) {
+                throw new Error('El visitante no existe.');
+            }
+
+            const visitante = snapshot.val();
+
+            if (!visitante.nombre || !visitante.entrada) {
+                throw new Error('Registro incompleto. No se puede marcar salida.');
+            }
+
+            if (visitante.estado === 'Fuera') {
+                throw new Error('Este visitante ya fue marcado como fuera.');
+            }
+
+            return visitanteRef.update({
+                salida: new Date().toISOString(),
+                estado: 'Fuera'
+            });
+        })
+        .then(() => {
+            alert('Salida registrada correctamente.');
+        })
+        .catch((error) => {
+            alert(error.message);
+        });
+}
+
+window.registrarSalida = registrarSalida;
+
+// Escuchar visitantes en tiempo real
+function escucharVisitantes() {
+    const visitantesRef = database.ref('visitantes');
+
+    visitantesRef.on('value', (snapshot) => {
+        const visitantes = snapshot.val();
+
+        visitantesDentroBody.innerHTML = '';
+        visitantesFueraBody.innerHTML = '';
+
+        if (!visitantes) {
+            visitantesDentroBody.innerHTML = '<tr><td colspan="5">No hay visitantes registrados.</td></tr>';
+            visitantesFueraBody.innerHTML = '<tr><td colspan="5">No hay visitantes registrados.</td></tr>';
+            return;
+        }
+
+        const visitantesDentro = [];
+        const visitantesFuera = [];
+
+        Object.keys(visitantes).forEach((key) => {
+            const visitante = visitantes[key];
+            if (!visitante || typeof visitante !== 'object') return;
+
+            const registro = {
+                key,
+                nombre: visitante.nombre || 'Sin nombre',
+                habitacion: visitante.habitacion || 'Sin destino',
+                placa: visitante.placa || '',
+                entrada: visitante.entrada ? formatearFecha(fechaDesdeISO(visitante.entrada)) : 'Sin registro',
+                salida: visitante.salida ? formatearFecha(fechaDesdeISO(visitante.salida)) : '',
+                entradaTs: visitante.entrada ? new Date(visitante.entrada).getTime() : 0,
+                salidaTs: visitante.salida ? new Date(visitante.salida).getTime() : 0,
+                estado: visitante.estado
+            };
+
+            if (registro.estado === 'Dentro') {
+                visitantesDentro.push(registro);
+            } else if (registro.estado === 'Fuera') {
+                visitantesFuera.push(registro);
+            }
+        });
+
+        visitantesDentro.sort((a, b) => b.entradaTs - a.entradaTs);
+        visitantesFuera.sort((a, b) => b.salidaTs - a.salidaTs);
+
+        visitantesDentro.forEach((visitante) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${visitante.nombre}</td>
+                <td>${visitante.habitacion}</td>
+                <td>${visitante.placa}</td>
+                <td>${visitante.entrada}</td>
+                <td><button onclick="registrarSalida('${visitante.key}')">Registrar Salida</button></td>
+            `;
+            visitantesDentroBody.appendChild(row);
+        });
+
+        visitantesFuera.slice(0, LIMITE_VISITANTES_FUERA).forEach((visitante) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${visitante.nombre}</td>
+                <td>${visitante.habitacion}</td>
+                <td>${visitante.placa}</td>
+                <td>${visitante.entrada}</td>
+                <td>${visitante.salida}</td>
+            `;
+            visitantesFueraBody.appendChild(row);
+        });
+
+        if (visitantesDentroBody.innerHTML === '') {
+            visitantesDentroBody.innerHTML = '<tr><td colspan="5">No hay visitantes dentro.</td></tr>';
+        }
+
+        if (visitantesFueraBody.innerHTML === '') {
+            visitantesFueraBody.innerHTML = '<tr><td colspan="5">No hay visitantes fuera.</td></tr>';
+        }
     });
 }
 
-// Función para Marcar Salida
-function marcarSalida() {
-    const nombre = prompt("Ingresa el nombre del visitante para marcar salida");
-    const visitanteRef = firebase.database().ref('visitantes/');
-    
-    visitanteRef.once('value', snapshot => {
-        snapshot.forEach(childSnapshot => {
-            if (childSnapshot.val().nombre === nombre && childSnapshot.val().estado === "Dentro") {
-                const visitanteKey = childSnapshot.key;
-                firebase.database().ref('visitantes/' + visitanteKey).update({
-                    salida: new Date().toISOString(),
-                    estado: "Fuera"
-                }).then(() => {
-                    alert('Salida registrada');
-                    mostrarVisitantesDentro();
-                });
-            }
+// Registrar novedad
+function registrarNovedad() {
+    const tipo = document.getElementById('tipoNovedad').value.trim();
+    const descripcion = document.getElementById('descripcionNovedad').value.trim();
+    const responsable = document.getElementById('responsableNovedad').value.trim();
+
+    if (!tipo || !descripcion || !responsable) {
+        alert('Por favor completa todos los campos de la novedad.');
+        return;
+    }
+
+    const ahora = new Date();
+    const id = Date.now().toString();
+    const novedadRef = database.ref('novedades/' + id);
+
+    const novedadData = {
+        fecha: obtenerFechaBolivia(ahora),
+        hora: obtenerHoraBolivia(ahora),
+        tipo,
+        descripcion,
+        responsable,
+        timestamp: ahora.toISOString()
+    };
+
+    novedadRef.set(novedadData)
+        .then(() => {
+            alert('Novedad registrada correctamente.');
+            novedadForm.reset();
+        })
+        .catch((error) => {
+            alert('Error al registrar novedad: ' + error.message);
+        });
+}
+
+// Escuchar novedades en tiempo real
+function escucharNovedades() {
+    const novedadesRef = database.ref('novedades');
+
+    novedadesRef.on('value', (snapshot) => {
+        const novedadesData = snapshot.val();
+
+        tablaNovedadesBody.innerHTML = '';
+
+        if (!novedadesData) {
+            tablaNovedadesBody.innerHTML = '<tr><td colspan="5">No hay novedades registradas.</td></tr>';
+            return;
+        }
+
+        const novedadesLista = Object.keys(novedadesData)
+            .map((key) => novedadesData[key])
+            .filter((novedad) => novedad)
+            .sort((a, b) => {
+                const fechaA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+                const fechaB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+                return fechaB - fechaA;
+            })
+            .slice(0, LIMITE_NOVEDADES);
+
+        if (novedadesLista.length === 0) {
+            tablaNovedadesBody.innerHTML = '<tr><td colspan="5">No hay novedades registradas.</td></tr>';
+            return;
+        }
+
+        novedadesLista.forEach((novedad) => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${novedad.fecha || ''}</td>
+                <td>${novedad.hora || ''}</td>
+                <td>${novedad.tipo || ''}</td>
+                <td>${novedad.descripcion || ''}</td>
+                <td>${novedad.responsable || ''}</td>
+            `;
+            tablaNovedadesBody.appendChild(row);
         });
     });
 }
 
-// Mostrar visitantes dentro y fuera en tiempo real
-function mostrarVisitantesDentro() {
-    const visitantesRef = firebase.database().ref('visitantes/');
+// Descargar todas las novedades
+function descargarTodasLasNovedades() {
+    const novedadesRef = database.ref('novedades');
 
-    visitantesRef.on('value', snapshot => {
-        const visitantes = snapshot.val();
+    novedadesRef.once('value')
+        .then((snapshot) => {
+            const novedadesData = snapshot.val();
 
-        const visitantesDentro = document.getElementById('visitantesDentro').getElementsByTagName('tbody')[0];
-        const visitantesFuera = document.getElementById('visitantesFuera').getElementsByTagName('tbody')[0];
-
-        // Limpiar las tablas antes de agregar los datos
-        visitantesDentro.innerHTML = '';
-        visitantesFuera.innerHTML = '';
-
-        for (let key in visitantes) {
-            const visitante = visitantes[key];
-            const row = document.createElement('tr');
-
-            // Formatear la fecha de entrada
-            const entrada = new Date(visitante.entrada).toLocaleString();
-            const salida = visitante.salida ? new Date(visitante.salida).toLocaleString() : ''; // Si no tiene salida, dejar vacío
-
-            if (visitante.estado === "Dentro") {
-                // Crear fila para visitantes dentro
-                row.innerHTML = `
-                    <td>${visitante.nombre}</td>
-                    <td>${visitante.habitacion}</td>
-                    <td>${entrada}</td>
-                    <td><button onclick="registrarSalida('${key}')">Registrar Salida</button></td>
-                `;
-                visitantesDentro.appendChild(row);
-            } else if (visitante.estado === "Fuera") {
-                // Crear fila para visitantes fuera
-                row.innerHTML = `
-                    <td>${visitante.nombre}</td>
-                    <td>${visitante.habitacion}</td>
-                    <td>${entrada}</td>
-                    <td>${salida}</td>
-                `;
-                visitantesFuera.appendChild(row);
+            if (!novedadesData) {
+                alert('No hay novedades para descargar.');
+                return;
             }
-        }
+
+            const todasLasNovedades = Object.keys(novedadesData)
+                .map((key) => novedadesData[key])
+                .filter((novedad) => novedad)
+                .sort((a, b) => {
+                    const fechaA = a.timestamp ? new Date(a.timestamp).getTime() : 0;
+                    const fechaB = b.timestamp ? new Date(b.timestamp).getTime() : 0;
+                    return fechaB - fechaA;
+                });
+
+            if (todasLasNovedades.length === 0) {
+                alert('No hay novedades para descargar.');
+                return;
+            }
+
+            const csv = convertirNovedadesACSV(todasLasNovedades);
+            descargarArchivo(csv, 'todas_las_novedades.csv');
+        })
+        .catch((error) => {
+            alert('Error al descargar novedades: ' + error.message);
+        });
+}
+
+// Formatear fecha
+function formatearFecha(fecha) {
+    if (!fecha) return 'Sin fecha';
+
+    if (!(fecha instanceof Date) || isNaN(fecha.getTime())) {
+        return 'Fecha inválida';
+    }
+
+    return fecha.toLocaleString('es-BO', {
+        timeZone: 'America/La_Paz'
     });
 }
 
-// Función para registrar salida con un botón
-function registrarSalida(idVisitante) {
-    const visitanteRef = firebase.database().ref('visitantes/' + idVisitante);
+function fechaDesdeISO(fechaISO) {
+    if (!fechaISO) return null;
+    const fecha = new Date(fechaISO);
+    return isNaN(fecha.getTime()) ? null : fecha;
+}
 
-    visitanteRef.update({
-        salida: new Date().toISOString(),
-        estado: "Fuera"
-    }).then(() => {
-        alert('Salida registrada correctamente');
-        mostrarVisitantesDentro();
-    }).catch(error => {
-        alert('Hubo un error al registrar la salida: ' + error.message);
+function obtenerFechaBolivia(fecha = new Date()) {
+    const partes = new Intl.DateTimeFormat('en-CA', {
+        timeZone: 'America/La_Paz',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+    }).formatToParts(fecha);
+
+    const year = partes.find(p => p.type === 'year')?.value;
+    const month = partes.find(p => p.type === 'month')?.value;
+    const day = partes.find(p => p.type === 'day')?.value;
+
+    return `${year}-${month}-${day}`;
+}
+
+function obtenerHoraBolivia(fecha = new Date()) {
+    return fecha.toLocaleTimeString('es-BO', {
+        timeZone: 'America/La_Paz',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
     });
+}
+
+// Limpiar base de datos
+function limpiarBaseDeDatos() {
+    Promise.all([
+        database.ref('visitantes').remove(),
+        database.ref('novedades').remove()
+    ])
+        .then(() => {
+            alert('Se eliminaron visitantes y novedades correctamente.');
+        })
+        .catch((error) => {
+            alert('Error al limpiar la base de datos: ' + error.message);
+        });
 }
 
 // Descargar registros
 function descargarRegistros() {
-    const visitantesRef = firebase.database().ref('visitantes');
+    database.ref('visitantes').once('value')
+        .then((snapshot) => {
+            const visitantes = snapshot.val();
 
-    visitantesRef.once('value', snapshot => {
-        const visitantes = snapshot.val();
-        const registros = [];
+            if (!visitantes) {
+                alert('No hay registros para descargar.');
+                return;
+            }
 
-        for (let key in visitantes) {
-            const visitante = visitantes[key];
-            registros.push({
-                nombre: visitante.nombre,
-                nacionalidad: visitante.nacionalidad,
-                habitacion: visitante.habitacion,
-                detalle: visitante.detalle,
-                entrada: visitante.entrada,
-                salida: visitante.salida,
-                estado: visitante.estado,
-                cedula: visitante.cedula // Agregar cédula al CSV
-            });
-        }
+            const registros = Object.keys(visitantes)
+                .map((key) => {
+                    const visitante = visitantes[key];
+                    return {
+                        nombre: visitante.nombre || '',
+                        cedula: visitante.cedula || '',
+                        nacionalidad: visitante.nacionalidad || '',
+                        habitacion: visitante.habitacion || '',
+                        placa: visitante.placa || '',
+                        detalle: visitante.detalle || '',
+                        entrada: visitante.entrada ? formatearFecha(fechaDesdeISO(visitante.entrada)) : '',
+                        salida: visitante.salida ? formatearFecha(fechaDesdeISO(visitante.salida)) : '',
+                        estado: visitante.estado || '',
+                        entradaTs: visitante.entrada ? new Date(visitante.entrada).getTime() : 0
+                    };
+                })
+                .sort((a, b) => b.entradaTs - a.entradaTs);
 
-        const csv = convertirACSV(registros);
-        descargarArchivo(csv, 'registros_visitantes.csv');
-    });
+            const csv = convertirACSV(registros);
+            descargarArchivo(csv, 'registros_visitantes.csv');
+        })
+        .catch((error) => {
+            alert('Error al descargar registros: ' + error.message);
+        });
 }
 
-// Convertir registros a CSV (con separación adecuada por columnas)
+// Convertir visitantes a CSV
 function convertirACSV(registros) {
-    const filas = registros.map(registro => {
-        // Formatear las fechas para evitar la "Z"
-        const entrada = new Date(registro.entrada).toLocaleString();
-        const salida = registro.salida ? new Date(registro.salida).toLocaleString() : ''; // Si no hay salida, dejar vacío
+    const separador = ';';
+    const encabezados = ['Nombre', 'Cédula', 'Nacionalidad', 'Destino', 'Placa', 'Detalle', 'Entrada', 'Salida', 'Estado'];
 
-        return `Nombre: ${registro.nombre || ''}\nCédula: ${registro.cedula || ''}\nNacionalidad: ${registro.nacionalidad || ''}\nHabitación: ${registro.habitacion || ''}\nDetalle: ${registro.detalle || ''}\nEntrada: ${entrada || ''}\nSalida: ${salida || ''}\nEstado: ${registro.estado || ''}\n`;
-    });
+    const filas = registros.map((registro) =>
+        [
+            limpiarCSV(registro.nombre),
+            limpiarCSV(registro.cedula),
+            limpiarCSV(registro.nacionalidad),
+            limpiarCSV(registro.habitacion),
+            limpiarCSV(registro.placa),
+            limpiarCSV(registro.detalle),
+            limpiarCSV(registro.entrada),
+            limpiarCSV(registro.salida),
+            limpiarCSV(registro.estado)
+        ].join(separador)
+    );
 
-    // Convertimos las filas a un formato CSV, añadiendo un salto de línea entre cada fila
-    return filas.join('\n');
+    return [encabezados.join(separador), ...filas].join('\n');
 }
 
-// Descargar archivo CSV con codificación UTF-8 para soportar caracteres especiales
-function descargarArchivo(contenido, nombreArchivo) {
-    const bom = '\uFEFF';  // Byte Order Mark para UTF-8
-    const contenidoConBom = bom + contenido;  // Añadir BOM al principio del contenido
+// Convertir novedades a CSV
+function convertirNovedadesACSV(registros) {
+    const separador = ';';
+    const encabezados = ['Fecha', 'Hora', 'Tipo', 'Descripción', 'Responsable'];
 
-    const blob = new Blob([contenidoConBom], { type: 'text/csv;charset=utf-8' });
+    const filas = registros.map((registro) =>
+        [
+            limpiarCSV(registro.fecha || ''),
+            limpiarCSV(registro.hora || ''),
+            limpiarCSV(registro.tipo || ''),
+            limpiarCSV(registro.descripcion || ''),
+            limpiarCSV(registro.responsable || '')
+        ].join(separador)
+    );
+
+    return [encabezados.join(separador), ...filas].join('\n');
+}
+
+function limpiarCSV(valor) {
+    if (valor === null || valor === undefined) return '""';
+
+    let limpio = String(valor);
+
+    limpio = limpio.replace(/\r\n/g, ' ');
+    limpio = limpio.replace(/\n/g, ' ');
+    limpio = limpio.replace(/\r/g, ' ');
+    limpio = limpio.replace(/\s+/g, ' ').trim();
+    limpio = limpio.replace(/"/g, '""');
+
+    return `"${limpio}"`;
+}
+
+function descargarArchivo(contenido, nombreArchivo) {
+    const bom = '\uFEFF';
+    const blob = new Blob([bom + contenido], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
+
     const a = document.createElement('a');
     a.href = url;
     a.download = nombreArchivo;
+    document.body.appendChild(a);
     a.click();
+    document.body.removeChild(a);
+
     URL.revokeObjectURL(url);
 }
+// Botón para bajar al final
+const scrollBtn = document.getElementById('scrollBottomBtn');
+
+if (scrollBtn) {
+    scrollBtn.addEventListener('click', () => {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    });
+}
+
+// Iniciar
+escucharVisitantes();
+escucharNovedades();

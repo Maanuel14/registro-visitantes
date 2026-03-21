@@ -1,60 +1,139 @@
 /* Reset básico */
+* {
+    box-sizing: border-box;
+}
+
 body, html {
     margin: 0;
     padding: 0;
-    font-family: 'Roboto', sans-serif; /* Cambié la tipografía */
-    background-color: #f4f4f9; /* Color suave de fondo */
+    font-family: 'Roboto', sans-serif;
+    background:
+        radial-gradient(circle at top left, rgba(249, 168, 37, 0.10), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(109, 76, 65, 0.08), transparent 24%),
+        #f4f4f9;
     color: #333;
+    min-height: 100%;
 }
 
 /* Contenedor principal */
 .form-container {
-    max-width: 900px;
+    max-width: 980px;
     margin: 30px auto;
-    background-color: #fff; /* Blanco limpio */
-    padding: 30px 40px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Sombra suave */
-    border: 1px solid #ddd; /* Borde suave */
-    background-color: #fdf7e6; /* Fondo con un tono suave de amarillo */
+    padding: 32px 38px;
+    border-radius: 18px;
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.08),
+        0 4px 10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eadfbe;
+    background: linear-gradient(180deg, #fffaf0 0%, #fdf7e6 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.form-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: linear-gradient(90deg, #f9a825, #d88a00, #6d4c41);
 }
 
 /* Títulos */
 h1 {
     text-align: center;
-    margin-bottom: 20px;
-    color: #6d4c41; /* Color madera para títulos */
-    font-size: 2.5rem;
+    margin: 10px 0 8px;
+    color: #6d4c41;
+    font-size: 2.6rem;
     font-weight: 700;
+    letter-spacing: 0.5px;
 }
 
 h2, h3 {
     text-align: center;
-    margin-bottom: 20px;
-    color: #6d4c41; /* Título de color madera */
-    font-size: 1.5rem;
+    margin-bottom: 18px;
+    color: #6d4c41;
+    font-size: 1.45rem;
     font-weight: 700;
+    letter-spacing: 0.3px;
+}
+
+p {
+    color: #5f5f5f;
+    line-height: 1.5;
+}
+
+/* Etiquetas */
+label {
+    display: block;
+    margin-top: 10px;
+    margin-bottom: 6px;
+    font-size: 15px;
+    color: #4e342e;
+    font-weight: 700;
+    letter-spacing: 0.2px;
 }
 
 /* Botones */
 button {
-    background-color: #f9a825; /* Amarillo dorado */
+    background: linear-gradient(180deg, #f9b233 0%, #f39c12 100%);
     color: white;
     border: none;
-    padding: 12px 24px;
+    padding: 12px 22px;
     margin-top: 10px;
-    border-radius: 6px;
+    margin-right: 8px;
+    border-radius: 10px;
     cursor: pointer;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: bold;
     text-transform: uppercase;
-    transition: all 0.3s ease;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    letter-spacing: 0.4px;
+    transition: all 0.25s ease;
+    box-shadow: 0 6px 14px rgba(249, 168, 37, 0.22);
 }
 
 button:hover {
-    background-color: #c17900; /* Amarillo oscuro para hover */
-    transform: scale(1.05); /* Efecto de expansión al pasar el mouse */
+    background: linear-gradient(180deg, #e29a12 0%, #c17900 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 18px rgba(193, 121, 0, 0.22);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Estilo más agradable para los bloques */
+#inicio,
+#recepcionista,
+#administrador,
+#novedades {
+    background: rgba(255, 255, 255, 0.35);
+    border: 1px solid rgba(234, 223, 190, 0.75);
+    border-radius: 16px;
+    padding: 24px 22px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
+}
+
+/* Inicio */
+#inicio {
+    text-align: center;
+    margin-top: 30px;
+}
+
+#inicio p {
+    margin-bottom: 16px;
+    font-size: 1rem;
+}
+
+/* Formularios */
+form {
+    margin-bottom: 28px;
+    padding: 22px 20px 18px;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid #efe1bf;
+    border-radius: 14px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.05);
 }
 
 /* Campos de formulario */
@@ -62,118 +141,106 @@ input[type="text"],
 input[type="email"],
 input[type="password"],
 input[type="date"],
-select {
+select,
+textarea {
     width: 100%;
-    padding: 12px;
-    margin-top: 8px;
-    margin-bottom: 18px;
-    border: 1px solid #ccc;
-    border-radius: 6px;
+    padding: 13px 14px;
+    margin-top: 4px;
+    margin-bottom: 16px;
+    border: 1px solid #d8cdb9;
+    border-radius: 10px;
     box-sizing: border-box;
-    font-size: 16px;
-    background-color: #f1f1f1; /* Fondo gris suave para los inputs */
+    font-size: 15px;
+    background: linear-gradient(180deg, #fafafa 0%, #f1f1f1 100%);
+    font-family: 'Roboto', sans-serif;
+    color: #333;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
 }
 
-input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus, input[type="date"]:focus {
-    border-color: #f9a825; /* Borde amarillo cuando se selecciona */
+input::placeholder,
+textarea::placeholder {
+    color: #9b9b9b;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 120px;
+    line-height: 1.6;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #f9a825;
     outline: none;
+    background: #fffdf8;
+    box-shadow: 0 0 0 4px rgba(249, 168, 37, 0.13);
 }
 
 /* Tablas */
 table {
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 30px;
-    background-color: #fff; /* Fondo blanco para las tablas */
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    background-color: #fff;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+    border: 1px solid #eee2c5;
 }
 
 thead {
-    background-color: #f9a825; /* Amarillo para los encabezados */
+    background: linear-gradient(180deg, #f9a825 0%, #e79c14 100%);
     color: white;
 }
 
 th, td {
-    padding: 15px;
-    border: 1px solid #ddd;
+    padding: 14px 12px;
+    border-bottom: 1px solid #eee6d8;
     text-align: center;
     font-size: 14px;
-    color: #555;
 }
 
-tr:nth-child(even) {
-    background-color: #f7f7f7; /* Color más claro para las filas pares */
+tbody tr:hover {
+    background-color: #fff6df;
 }
 
-tr:hover {
-    background-color: #f1f1f1; /* Efecto hover en las filas */
+/* Botón limpiar */
+#limpiarBaseDatosBtn {
+    background: linear-gradient(180deg, #df4b4b 0%, #c62828 100%);
 }
 
-/* Contenedor de tabla responsiva */
+/* Responsive */
 @media (max-width: 768px) {
-    table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
-    th, td {
-        font-size: 12px;
-        padding: 10px;
-    }
-
-    button {
-        width: 100%;
-        font-size: 18px;
-        padding: 12px;
-    }
-
     .form-container {
         padding: 20px;
-        margin: 15px;
     }
 }
 
-/* Estilos para la pantalla de inicio */
-#inicio {
-    text-align: center;
-    margin-top: 50px;
-}
-
-/* Botón de limpiar base de datos */
-#limpiarBaseDatosBtn {
-    background-color: #d32f2f;
+/* 🔽 BOTÓN FLECHA PARA BAJAR */
+#scrollBottomBtn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: linear-gradient(180deg, #f9a825 0%, #e79c14 100%);
     color: white;
     border: none;
-    padding: 12px 24px;
-    margin-top: 20px;
-    border-radius: 6px;
+    border-radius: 50%;
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
     cursor: pointer;
-    font-size: 16px;
-    text-transform: uppercase;
-    transition: all 0.3s ease;
+    box-shadow: 0 6px 14px rgba(249, 168, 37, 0.3);
+    z-index: 999;
+    transition: all 0.25s ease;
 }
 
-#limpiarBaseDatosBtn:hover {
-    background-color: #c62828; /* Rojo para el hover */
-    transform: scale(1.05);
+#scrollBottomBtn:hover {
+    background: linear-gradient(180deg, #e29a12 0%, #c17900 100%);
+    transform: translateY(-3px);
 }
 
-/* Mensajes de alerta */
-#mensaje-ok {
-    background-color: #d4edda;
-    color: #155724;
-    padding: 10px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-    display: none;
-}
-
-#mensaje-error,
-#error-message {
-    background-color: #f8d7da;
-    color: #721c24;
-    padding: 10px;
-    border-radius: 6px;
-    margin-bottom: 10px;
-    display: none;
+#scrollBottomBtn:active {
+    transform: translateY(0);
 }

@@ -4,95 +4,156 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sistema de Registro de Visitantes</title>
-    <!-- Firebase CDN Scripts (sin módulos) -->
+
+    <!-- Firebase CDN -->
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
     <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
 
-    <!-- Enlace al archivo de estilos -->
+    <!-- Estilos -->
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <div class="form-container">
-        <!-- Mensaje de bienvenida -->
-        <h1><strong>Bienvenido al Registro de Visitantes de Zendy Seguridad Privada</strong></h1>
-    
-        <!-- Pantalla Inicial -->
-        <div id="inicio">
-            <h2><strong>¿Quién eres?</strong></h2>
-            <p><strong>Selecciona tu rol para continuar:</strong></p>
-            <button id="recepcionistaBtn"><strong>Entrar como Recepcionista</strong></button>
-            <button id="adminBtn"><strong>Entrar como Administrador</strong></button>
-        </div>
 
-        <!-- Pantalla de Recepcionista -->
-        <div id="recepcionista" style="display:none;">
-            <h2><strong>Formulario de Registro</strong></h2>
-            <form id="registroForm">
-                <label for="nombre"><strong>Nombre:</strong></label>
-                <input type="text" id="nombre" required><br><br>
+<div class="form-container">
 
-                <label for="nacionalidad"><strong>Nacionalidad:</strong></label>
-                <input type="text" id="nacionalidad" required><br><br>
+    <!-- TÍTULO -->
+    <h1>Registro de Visitantes</h1>
+    <p style="text-align:center; margin-bottom:20px;">Zendy Seguridad Privada</p>
 
-                <label for="habitacion"><strong>Habitación:</strong></label>
-                <input type="text" id="habitacion" required><br><br>
+    <!-- PANTALLA INICIO -->
+    <div id="inicio">
+        <h2>¿Quién eres?</h2>
+        <p>Selecciona tu rol</p>
 
-                <label for="detalle"><strong>Detalle:</strong></label>
-                <input type="text" id="detalle" required><br><br>
-
-                <label for="cedula"><strong>Cédula de Identidad:</strong></label>
-                <input type="text" id="cedula" required><br><br>
-
-                <button type="submit"><strong>Registrar Entrada</strong></button>
-                <button type="button" id="marcarSalidaBtn"><strong>Marcar Salida</strong></button>
-            </form>
-
-            <h3><strong>Visitantes dentro:</strong></h3>
-            <table id="visitantesDentro">
-                <thead>
-                    <tr>
-                        <th><strong>Nombre</strong></th>
-                        <th><strong>Habitación</strong></th>
-                        <th><strong>Entrada</strong></th>
-                        <th><strong>Acción</strong></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Aquí se llenarán los visitantes dentro -->
-                </tbody>
-            </table>
-
-            <h3><strong>Visitantes fuera:</strong></h3>
-            <table id="visitantesFuera">
-                <thead>
-                    <tr>
-                        <th><strong>Nombre</strong></th>
-                        <th><strong>Habitación</strong></th>
-                        <th><strong>Entrada</strong></th>
-                        <th><strong>Salida</strong></th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <!-- Aquí se llenarán los visitantes fuera -->
-                </tbody>
-            </table>
-
-            <!-- Botón para salir -->
-            <button id="salirRecepcionistaBtn"><strong>Salir</strong></button>
-        </div>
-
-        <!-- Pantalla de Administrador -->
-        <div id="administrador" style="display:none;">
-            <h2><strong>Administrador</strong></h2>
-            <button id="descargarRegistrosBtn"><strong>Descargar Registros</strong></button>
-            <!-- Botón para limpiar base de datos -->
-            <button id="limpiarBaseDatosBtn" style="display:none;"><strong>Limpiar Base de Datos</strong></button>
-            <!-- Botón para salir -->
-            <button id="salirAdministradorBtn"><strong>Salir</strong></button>
-        </div>
+        <button id="recepcionistaBtn">Entrar como Recepcionista</button>
+        <button id="adminBtn">Entrar como Administrador</button>
+        <button id="novedadesBtn">Entrar a Novedades</button>
     </div>
 
-    <!-- Cargar el archivo JavaScript sin 'type="module"' -->
-    <script src="app.js"></script>
+    <!-- PANTALLA RECEPCIONISTA -->
+    <div id="recepcionista" style="display:none;">
+
+        <h2>Formulario de Registro</h2>
+
+        <form id="registroForm">
+
+            <label>Nombre:</label>
+            <input type="text" id="nombre" required>
+
+            <label>Cédula:</label>
+            <input type="text" id="cedula" required>
+
+            <label>Nacionalidad:</label>
+            <input type="text" id="nacionalidad" required>
+
+            <label>Destino:</label>
+            <input type="text" id="habitacion" required>
+
+            <label>Placa:</label>
+            <input type="text" id="placa" placeholder="Escribe la placa o no" required>
+
+            <label>Detalle:</label>
+            <input type="text" id="detalle" required>
+
+            <button type="submit">Registrar Entrada</button>
+
+        </form>
+
+        <!-- TABLA DENTRO -->
+        <h3>Visitantes dentro</h3>
+        <table id="visitantesDentro">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Destino</th>
+                    <th>Placa</th>
+                    <th>Entrada</th>
+                    <th>Acción</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <!-- TABLA FUERA -->
+        <h3>Visitantes fuera</h3>
+        <table id="visitantesFuera">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Destino</th>
+                    <th>Placa</th>
+                    <th>Entrada</th>
+                    <th>Salida</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <button id="salirRecepcionistaBtn">Salir</button>
+
+    </div>
+
+    <!-- PANTALLA ADMIN -->
+    <div id="administrador" style="display:none;">
+
+        <h2>Administrador</h2>
+
+        <button id="descargarRegistrosBtn">Descargar Registros</button>
+
+        <button id="limpiarBaseDatosBtn">
+            Limpiar Base de Datos
+        </button>
+
+        <button id="salirAdministradorBtn">Salir</button>
+
+    </div>
+
+    <!-- PANTALLA NOVEDADES -->
+    <div id="novedades" style="display:none;">
+
+        <h2>Registro de Novedades</h2>
+
+        <form id="novedadForm">
+
+            <label>Tipo de novedad:</label>
+            <input type="text" id="tipoNovedad" required>
+
+            <label>Descripción:</label>
+            <textarea id="descripcionNovedad" rows="4" required></textarea>
+
+            <label>Responsable:</label>
+            <input type="text" id="responsableNovedad" required>
+
+            <button type="submit">Registrar Novedad</button>
+
+        </form>
+
+        <h3>Historial de novedades</h3>
+        <table id="tablaNovedades">
+            <thead>
+                <tr>
+                    <th>Fecha</th>
+                    <th>Hora</th>
+                    <th>Tipo</th>
+                    <th>Descripción</th>
+                    <th>Responsable</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+
+        <button id="descargarNovedadesBtn">Descargar Todas las Novedades</button>
+        <button id="salirNovedadesBtn">Salir</button>
+
+    </div>
+
+</div>
+
+<!-- BOTÓN FLECHA PARA BAJAR -->
+<button id="scrollBottomBtn" title="Ir abajo">⬇️</button>
+
+<!-- JS -->
+<script src="app.js"></script>
+
 </body>
 </html>
